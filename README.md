@@ -3,6 +3,31 @@
 A server-side Java client for OpiCalc's clinical reference API. It uses the
 Java HTTP client and Jackson for JSON. Java 11 or newer is required.
 
+## Install from JitPack
+
+Add the JitPack repository and dependency to your Maven project.
+
+```xml
+<repositories>
+  <repository>
+    <id>jitpack</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+<dependencies>
+  <dependency>
+    <groupId>com.github.jjingofarouk</groupId>
+    <artifactId>opicalc-java</artifactId>
+    <version>v1.0.0</version>
+  </dependency>
+</dependencies>
+```
+
+For Gradle, add `maven { url 'https://jitpack.io' }` to repositories and
+`implementation 'com.github.jjingofarouk:opicalc-java:v1.0.0'` to dependencies.
+The [JitPack artifact](https://jitpack.io/#jjingofarouk/opicalc-java/v1.0.0)
+was resolved and compiled in a separate Maven consumer.
+
 ## Build and install locally
 
 ```bash
@@ -22,8 +47,7 @@ Then add the local Maven dependency to your project.
 </dependency>
 ```
 
-This version is distributed as source and a release JAR on GitHub. It is not
-published to Maven Central. The dependency above resolves after `mvn install`.
+The local coordinates above resolve after `mvn install`. The release JAR is also available on GitHub. Maven Central publication requires a separate verified publisher account.
 
 ## Quickstart
 
@@ -64,3 +88,13 @@ Clinical results require review against the source and local guidance.
 
 `mvn verify` runs local HTTP-server tests without an API key or patient data.
 Licensed under MIT.
+
+## Maven Central release preparation
+
+The `central-release` profile builds source and Javadoc artifacts and signs
+them during verification. Configure a verified `io.github.jjingofarouk`
+namespace, a Central Portal token under server ID `central` in your private
+Maven settings, and a GPG signing key before running
+`mvn -Pcentral-release deploy`. Automatic publication is disabled, so the
+validated deployment must be reviewed and published in the Central Portal.
+Never commit credentials or private signing keys.
