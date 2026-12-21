@@ -80,7 +80,7 @@ header when available. Transport failures and invalid responses raise
 server and avoid logging clinical inputs. Use synthetic data for evaluation.
 Clinical results require review against the source and local guidance.
 
-[API documentation](https://www.opicalc.com/developers/docs) ·
+[API documentation](https://www.opicalc.com/developers/docs?utm_source=github&utm_medium=developer_referral&utm_campaign=java_sdk&utm_content=docs_readme) ·
 [Data handling](https://www.opicalc.com/developers/data-handling) ·
 [Contact](mailto:hello@opicalc.com)
 
